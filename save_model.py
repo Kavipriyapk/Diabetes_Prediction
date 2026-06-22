@@ -1,6 +1,5 @@
-
 import pandas as pd
-import pickle
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -12,7 +11,7 @@ data = pd.read_csv("data/diabetes.csv")
 X = data.drop("Outcome", axis=1)
 y = data["Outcome"]
 
-# Split data
+# Split
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -26,13 +25,15 @@ scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 
 # Train model
-model = LogisticRegression(max_iter=1000)
+model = LogisticRegression(
+    max_iter=1000,
+    random_state=42
+)
+
 model.fit(X_train, y_train)
 
-# Save model
-pickle.dump(model, open("models/model.pkl", "wb"))
-
-# Save scaler
-pickle.dump(scaler, open("models/scaler.pkl", "wb"))
+# Save using joblib
+joblib.dump(model,"models/model.pkl")
+joblib.dump(scaler,"models/scaler.pkl")
 
 print("Model saved successfully")
